@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text to Speech</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Text to Speech</h1>
+            <p class="subtitle">Convert text to speech in multiple languages</p>
+        </header>
+
+        <main class="card">
+            <div class="text-section">
+                <label for="text-input">Enter your text</label>
+                <textarea id="text-input" placeholder="Type or paste your text here..." rows="8"></textarea>
+                <div class="text-meta">
+                    <span id="char-count">0 characters</span>
+                    <button id="clear-btn" class="btn-small" title="Clear text">Clear</button>
+                </div>
+            </div>
+
+            <div class="highlight-section" id="highlight-section" style="display:none;">
+                <label>Currently reading</label>
+                <div id="highlight-box" class="highlight-box"></div>
+            </div>
+
+            <div class="controls-grid">
+                <div class="control-group">
+                    <label for="voice-select">Voice</label>
+                    <select id="voice-select">
+                        <option value="">Loading voices...</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="speed-slider">Speed: <span id="speed-value">1.0x</span></label>
+                    <input type="range" id="speed-slider" min="0.5" max="2" step="0.1" value="1">
+                </div>
+
+                <div class="control-group">
+                    <label for="pitch-slider">Pitch: <span id="pitch-value">1.0</span></label>
+                    <input type="range" id="pitch-slider" min="0.5" max="2" step="0.1" value="1">
+                </div>
+            </div>
+
+            <div class="playback-controls">
+                <button id="play-btn" class="btn btn-play" title="Play">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+                    <span>Play</span>
+                </button>
+                <button id="pause-btn" class="btn btn-pause" disabled title="Pause">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><rect x="5" y="3" width="4" height="18"/><rect x="15" y="3" width="4" height="18"/></svg>
+                    <span>Pause</span>
+                </button>
+                <button id="stop-btn" class="btn btn-stop" disabled title="Stop">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
+                    <span>Stop</span>
+                </button>
+            </div>
+
+            <div id="status" class="status"></div>
+        </main>
+
+        <footer>
+            <p>Built with the Web Speech API &mdash; no server required.</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
